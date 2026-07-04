@@ -1,0 +1,164 @@
+/* ── Fontsource imports (must come before @tailwind directives) ── */
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/anton/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ────────────────────────────────────────────── */
+:root {
+  --radius: 0.25rem;
+
+  --background:             oklch(1 0 0);
+  --foreground:             oklch(0.08 0 0);
+  --card:                   oklch(1 0 0);
+  --card-foreground:        oklch(0.08 0 0);
+  --popover:                oklch(1 0 0);
+  --popover-foreground:     oklch(0.08 0 0);
+  --primary:                oklch(0.08 0 0);
+  --primary-foreground:     oklch(1 0 0);
+  --secondary:              oklch(0.96 0 0);
+  --secondary-foreground:   oklch(0.08 0 0);
+  /* muted is now a readable mid-grey for TEXT — bg uses cream or secondary */
+  --muted:                  oklch(0.45 0 0);
+  --muted-foreground:       oklch(0.45 0 0);
+  --accent:                 oklch(0.96 0 0);
+  --accent-foreground:      oklch(0.08 0 0);
+  --destructive:            oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border:                 oklch(0.9 0 0);
+  --input:                  oklch(0.9 0 0);
+  --ring:                   oklch(0.08 0 0);
+  --gold:                   oklch(0.74 0.11 75);
+  --red-badge:              oklch(0.55 0.22 27);
+
+  --font-sans:    "Poppins", system-ui, sans-serif;
+  --font-display: "Anton", "Poppins", sans-serif;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background:             oklch(0.08 0 0);
+  --foreground:             oklch(0.98 0 0);
+  --card:                   oklch(0.12 0 0);
+  --card-foreground:        oklch(0.98 0 0);
+  --popover:                oklch(0.12 0 0);
+  --popover-foreground:     oklch(0.98 0 0);
+  --primary:                oklch(0.98 0 0);
+  --primary-foreground:     oklch(0.08 0 0);
+  --secondary:              oklch(0.18 0 0);
+  --secondary-foreground:   oklch(0.98 0 0);
+  --muted:                  oklch(0.18 0 0);
+  --muted-foreground:       oklch(0.7 0 0);
+  --accent:                 oklch(0.18 0 0);
+  --accent-foreground:      oklch(0.98 0 0);
+  --destructive:            oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border:                 oklch(1 0 0 / 12%);
+  --input:                  oklch(1 0 0 / 15%);
+  --ring:                   oklch(0.7 0 0);
+}
+
+/* ── Base layer ───────────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: oklch(0.74 0.11 75 / 25%);
+  }
+}
+
+/* ── font-display utility class ───────────────────────────────── */
+/* Anton only ships weight 400 — never synthesise bold on it */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Convenience alias */
+.font-anton {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+}
+
+/* ── Announcement bar ticker ──────────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 28s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Ensure images never overflow their containers ───────────── */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Fix images inside aspect-ratio / fixed-height containers ── */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Section hero images ─────────────────────────────────────── */
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Loader — indeterminate gold bar ─────────────────────────── */
+@keyframes loaderbar {
+  0%   { transform: translateX(-120%); }
+  50%  { transform: translateX(90%); }
+  100% { transform: translateX(260%); }
+}

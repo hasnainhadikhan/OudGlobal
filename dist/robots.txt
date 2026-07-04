@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Keep private / transactional pages out of search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /order-success
+
+Sitemap: https://oudglobal.com/sitemap.xml
